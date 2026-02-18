@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Our Menu</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="toggleCart()" class="cart-nav">🛒 Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="content">
+        <div class="card" onclick="showDetails('Burger')">🍔 Burger - ₹120</div>
+        <div class="card" onclick="showDetails('Pizza')">🍕 Pizza - ₹250</div>
+        <div class="card" onclick="showDetails('Tacos')">🌮 Tacos - ₹180</div>
+        <div class="card" onclick="showDetails('Salad')">🥗 Salad - ₹150</div>
+        <div class="card" onclick="showDetails('Cold Drink')">🥤 Cold Drink - ₹60</div>
+        <div class="card" onclick="showDetails('Coffee')">☕ Coffee - ₹80</div>
+        <div class="card" onclick="showDetails('Juice')">🍹 Juice - ₹100</div>
+        <div class="card" onclick="showDetails('Milkshake')">🥤 Milkshake - ₹120</div>
+        <div class="card" onclick="showDetails('Pasta')">🍝 Pasta - ₹200</div>
+        <div class="card" onclick="showDetails('Sandwich')">🥪 Sandwich - ₹90</div>
+        <div class="card" onclick="showDetails('Fries')">🍟 Fries - ₹70</div>
+        <div class="card" onclick="showDetails('Momos')">🥟 Momos - ₹100</div>
+        <div class="card" onclick="showDetails('Noodles')">🍜 Noodles - ₹130</div>
+        <div class="card" onclick="showDetails('Paneer Tikka')">🍢 Paneer Tikka - ₹220</div>
+        <div class="card" onclick="showDetails('Dosa')">🍛 Dosa - ₹110</div>
+        <div class="card" onclick="showDetails('Pav Bhaji')">🥘 Pav Bhaji - ₹130</div>
+        <div class="card" onclick="showDetails('Manchurian')">🍲 Manchurian - ₹140</div>
+        <div class="card" onclick="showDetails('Samosa')">🥟 Samosa - ₹40</div>
+        <div class="card" onclick="showDetails('Garlic Bread')">🥖 Garlic Bread - ₹120</div>
+        <div class="card" onclick="showDetails('Lemonade')">🍋 Lemonade - ₹50</div>
+    </section>
+
+    <!-- Menu Details Modal -->
+    <div id="menu-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-icon" style="font-size: 80px; margin-bottom: 20px;"></div>
+            <h2 id="modal-name"></h2>
+            <p id="modal-price" style="font-size: 20px; color: #d62828; font-weight: bold;"></p>
+            <p id="modal-desc" style="margin: 20px 0; color: #555;"></p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <input type="number" id="modal-qty" value="1" min="1"
+                    style="width: 50px; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                <button class="order-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Items will be injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: ₹<span id="cart-total-price">0</span></div>
+            <button class="checkout-btn" onclick="openCheckoutModal()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Checkout Details</h2>
+            <form id="checkout-form" onsubmit="event.preventDefault(); placeOrder();">
+                <input type="text" id="cust-name" placeholder="Your Name" required
+                    style="width: 100%; margin-bottom: 10px; padding: 10px;">
+                <input type="email" id="cust-email" placeholder="Your Email" required
+                    style="width: 100%; margin-bottom: 10px; padding: 10px;">
+                <textarea id="cust-address" placeholder="Delivery Address" required
+                    style="width: 100%; margin-bottom: 10px; padding: 10px;"></textarea>
+                <button type="submit" class="order-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Best taste guaranteed! | Team: Vidit & Samir & Tiya ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

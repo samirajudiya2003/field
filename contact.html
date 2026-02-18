@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | TastyBites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Contact Us</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="content" style="display: flex; flex-direction: column; align-items: center; min-height: 80vh;">
+        <div class="glass-card" style="width: 100%; max-width: 500px; padding: 40px; margin-bottom: 40px;">
+            <form onsubmit="return submitForm()">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <textarea id="message" placeholder="Message" required style="min-height: 120px;"></textarea>
+                <button type="submit" class="order-btn" style="width: 100%;">Send </button>
+            </form>
+        </div>
+
+        <div id="submissions-container" style="width: 100%; max-width: 600px; display: none;">
+            <div id="submissions-list"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>📍 Rajkot | 📞 +91 9512263481 | Create By Vidit & Samir</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
